@@ -1,0 +1,25 @@
+[midi]
+input_port = "drum_pad"      # substring match on port name
+output_port = "to_ableton"
+output_channel = 10          # GM drums (1-indexed in MIDI spec, 0-indexed = 9)
+
+[timing]
+tick_rate_hz = 100           # how often the action loop runs
+epsilon_ms = 30              # coincidence window for zeta computation
+zeta_window_ms = 500         # rolling window for zeta
+
+[groove]
+subdivision = 16             # 8 or 16
+beats_per_bar = 4
+bpm_range = [40, 240]
+
+[voices]
+complement_pitch = 42        # hi-hat for gap filling
+
+[voices.mimic_map]
+38 = 38
+36 = 36
+42 = 42
+
+[logging]
+session_dir = "./sessions"
